@@ -58,14 +58,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       </LpNav>
 
       <section className="hb-hero" id="claim">
-        <HeroSlideshow />
-        <div className="hb-hero-shade" />
-        <div className="hb-hero-inner">
-          <h1>
-            Your fans pick
-            <em>what you make next.</em>
-          </h1>
-          <p className="hb-lead">One link for your bio. Fans upvote the videos you&apos;re planning, and you make what they actually want.</p>
+        <HeroSlideshow>
+          <p className="hb-lead">Share what you&apos;re planning. Fans vote. You make the one they&apos;re already waiting for.</p>
 
           {error && <p className="lp-error">{error}</p>}
           {q.deleted && <p className="lp-note">Your account has been deleted.</p>}
@@ -99,7 +93,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
               </p>
             </>
           )}
-        </div>
+        </HeroSlideshow>
       </section>
 
       {creators.length >= SHOW_CREATORS_FROM && (

@@ -798,3 +798,13 @@ a.cp-out:hover { transform: translateY(-2px); text-decoration: none; }
 .connect-paste summary { cursor: pointer; font-size: 0.86rem; color: var(--muted); text-align: center; list-style: none; }
 .connect-paste summary::-webkit-details-marker { display: none; }
 .connect-paste[open] summary { margin-bottom: 10px; }
+
+/* hero headline: "Your fans pick / your next <word>." with the word matching the photo */
+.hb-hero h1 .hb-line2 { display: block; margin-top: 4px; }
+.hb-word { display: inline-block; font-size: 1.12em; letter-spacing: -0.02em; animation: hb-word-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes hb-word-in { from { opacity: 0; transform: translateY(0.25em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .hb-word { animation: none; } }
+/* One shared treatment so the photos read as a set on the dark site. */
+.hb-slides img { filter: saturate(0.88) contrast(1.06) brightness(0.92); }
+.hb-for { display: none; }
+.hb-hero h1 .hb-line2 em.hb-word { display: inline-block; margin-top: 0; }

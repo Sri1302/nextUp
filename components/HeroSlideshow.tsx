@@ -2,21 +2,22 @@
 
 import { useEffect, useState } from "react";
 
-// Homepage hero background: a real creator at work for each kind of creator, crossfading every few seconds.
-// Photos from Unsplash (Unsplash License): Gonzalo Poblete (music), Jakob Owens (travel),
-// Vitaly Gariev (food, fitness), I'M ZION (tech), Detail .co (vlog), Fausto Sandoval (gaming).
+// Homepage hero: a real creator for each kind of creator, crossfading every few seconds,
+// with the headline's last word matching the photo ("Your fans pick your next recipe.").
+// Photos from Pexels (Pexels License) and Unsplash (Unsplash License, stage photo by Gonzalo Poblete).
 const SLIDES = [
-  { src: "/img/hero-vlog.jpg", label: "vloggers", pos: "50% 40%" },
-  { src: "/img/hero-food.jpg", label: "food creators", pos: "35% 40%" },
-  { src: "/img/hero-travel.jpg", label: "travellers", pos: "50% 50%" },
-  { src: "/img/hero-tech.jpg", label: "tech reviewers", pos: "50% 45%" },
-  { src: "/img/hero-fitness.jpg", label: "fitness creators", pos: "50% 50%" },
-  { src: "/img/hero-gaming.jpg", label: "gamers", pos: "50% 22%" },
-  { src: "/img/hero-music.jpg", label: "musicians", pos: "50% 35%" },
+  { src: "/img/hero-vlog.jpg", word: "vlog", pos: "50% 50%" },
+  { src: "/img/hero-travel.jpg", word: "trip", pos: "60% 55%" },
+  { src: "/img/hero-tech.jpg", word: "review", pos: "40% 40%" },
+  { src: "/img/hero-gaming.jpg", word: "stream", pos: "35% 40%" },
+  { src: "/img/hero-music.jpg", word: "song", pos: "50% 35%" },
+  { src: "/img/hero-food.jpg", word: "recipe", pos: "50% 50%" },
+  { src: "/img/hero-fitness.jpg", word: "workout", pos: "50% 60%" },
+  { src: "/img/hero-style.jpg", word: "look", pos: "40% 40%" },
 ];
 const INTERVAL_MS = 3500;
 
-export default function HeroSlideshow() {
+export default function HeroSlideshow({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -40,12 +41,19 @@ export default function HeroSlideshow() {
           />
         ))}
       </div>
-      <p className="hb-for" aria-live="off">
-        Made for{" "}
-        <span key={active} className="hb-for-word">
-          {SLIDES[active].label}
-        </span>
-      </p>
+      <div className="hb-hero-shade" />
+      <div className="hb-hero-inner">
+        <h1>
+          Your fans pick
+          <span className="hb-line2">
+            your next{" "}
+            <em key={active} className="hb-word">
+              {SLIDES[active].word}.
+            </em>
+          </span>
+        </h1>
+        {children}
+      </div>
     </>
   );
 }
