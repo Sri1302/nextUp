@@ -3,7 +3,7 @@ import { Instrument_Serif, Poppins } from "next/font/google";
 import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
-const sans = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans" });
+const sans = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-sans" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic"], variable: "--font-serif" });
 
 export const metadata: Metadata = {

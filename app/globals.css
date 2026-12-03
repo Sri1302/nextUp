@@ -808,3 +808,36 @@ a.cp-out:hover { transform: translateY(-2px); text-decoration: none; }
 .hb-slides img { filter: saturate(0.88) contrast(1.06) brightness(0.92); }
 .hb-for { display: none; }
 .hb-hero h1 .hb-line2 em.hb-word { display: inline-block; margin-top: 0; }
+
+/* Hero v3: light, simple type and a much lighter tint so the photo carries the page. */
+.hb-hero { min-height: min(100svh, 920px); }
+.hb-hero-shade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.05) 24%, rgba(0, 0, 0, 0.05) 60%, rgba(0, 0, 0, 0.55) 88%, #000 100%); }
+.hb-slides img { filter: saturate(0.95) contrast(1.03) brightness(0.9); object-position: var(--pos); }
+.hb-hero h1 { font-size: clamp(2.2rem, 9.2vw, 6rem); font-weight: 300; letter-spacing: -0.045em; line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 34px rgba(0, 0, 0, 0.45); }
+.hb-hero h1 .hb-line2 { white-space: nowrap; margin-top: 2px; }
+.hb-hero h1 em.hb-word { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 34px rgba(0, 0, 0, 0.45); }
+.hb-lead { font-weight: 400; color: rgba(255, 250, 242, 0.94); margin: 22px 0 30px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 18px rgba(0, 0, 0, 0.45); }
+.lp-or { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+@media (max-width: 720px) {
+  .hb-slides img { object-position: var(--pos-m, var(--pos)); }
+  .hb-hero { min-height: 100svh; padding: 96px 16px 64px; }
+  .hb-lead { font-size: 1rem; max-width: 340px; }
+  .claim { padding: 6px 6px 6px 16px; }
+  .claim-btn { height: 46px; }
+}
+/* Mobile: cards must never be wider than the screen; bigger, still one-line headline. */
+.hb-art { overflow: hidden; }
+.hb-link { max-width: calc(100% - 24px); min-width: 0; }
+.hb-link > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 860px) { .hb-features { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .hb-hero h1 { font-size: min(11.4vw, 3.4rem); }
+  .hb-hero-shade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.12) 24%, rgba(0, 0, 0, 0.16) 60%, rgba(0, 0, 0, 0.6) 88%, #000 100%); }
+}
+.hb-link b { flex-shrink: 0; }
+@media (max-width: 480px) { .hb-link { font-size: 0.86rem; padding-left: 14px; } }
+@media (max-width: 480px) {
+  .hb-link { max-width: 100%; gap: 8px; padding: 6px 6px 6px 14px; font-size: 0.8rem; }
+  .hb-link b { padding: 6px 11px; font-size: 0.78rem; }
+}

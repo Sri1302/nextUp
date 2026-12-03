@@ -171,7 +171,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           <article className="hb-feature">
             <div className="hb-art hb-art-share" aria-hidden>
               <div className="hb-link">
-                askfans.online/@yourname <b>Copy</b>
+                <span>askfans.online/@you</span> <b>Copy</b>
               </div>
               <div className="hb-bios">
                 <span>
