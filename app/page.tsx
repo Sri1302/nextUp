@@ -8,6 +8,8 @@ import CreatorCard from "@/components/CreatorCard";
 import LpNav from "@/components/LpNav";
 import PageBuilder from "@/components/PageBuilder";
 import HeroSlideshow from "@/components/HeroSlideshow";
+import NavClaim from "@/components/NavClaim";
+import LoginMenu from "@/components/LoginMenu";
 import { InstagramIcon, MonoIcon, YouTubeIcon } from "@/components/BrandIcons";
 
 export const dynamic = "force-dynamic";
@@ -47,12 +49,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           </Link>
         ) : (
           <>
-            <a href="/auth/google?intent=creator" className="lp-link">
-              Log in
-            </a>
-            <a href="#claim" className="lp-pill hide-sm">
-              Claim your page
-            </a>
+            <LoginMenu />
+            <NavClaim />
           </>
         )}
       </LpNav>

@@ -841,3 +841,29 @@ a.cp-out:hover { transform: translateY(-2px); text-decoration: none; }
   .hb-link { max-width: 100%; gap: 8px; padding: 6px 6px 6px 14px; font-size: 0.8rem; }
   .hb-link b { padding: 6px 11px; font-size: 0.78rem; }
 }
+/* Top bar: quiet "Log in"; "Claim your page" only appears after the hero's claim bar scrolls away. */
+.hb-nav .nav-login { font-size: 0.88rem; font-weight: 400; opacity: 0.75; }
+.hb-nav .nav-login:hover { opacity: 1; }
+.nav-claim { max-width: 0; padding: 0; margin-left: 0; opacity: 0; overflow: hidden; white-space: nowrap; pointer-events: none;
+  transition: max-width 0.35s ease, padding 0.35s ease, margin 0.35s ease, opacity 0.25s ease; }
+.nav-claim.show { max-width: 220px; padding: 0 22px; margin-left: 4px; opacity: 1; pointer-events: auto; }
+@media (max-width: 720px) { .nav-claim.show { padding: 0 16px; } }
+.login-menu { position: relative; }
+.login-pop { position: absolute; right: 0; top: calc(100% + 12px); width: 250px; padding: 6px; border-radius: 20px; display: flex; flex-direction: column; gap: 2px;
+  background: rgba(18, 18, 20, 0.92); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.7); animation: login-pop 0.18s ease-out; }
+.login-pop a { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: 14px; color: var(--lp-text) !important; text-align: left; }
+.login-pop a:hover, .login-pop a:focus-visible { background: rgba(255, 255, 255, 0.07); text-decoration: none; }
+.login-pop b { font-weight: 500; font-size: 0.95rem; }
+.login-pop span { font-size: 0.82rem; color: var(--lp-muted); }
+@keyframes login-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* Login menu anchors to the whole bar (not the button) so it never runs off a phone screen. */
+.hb-nav-inner { position: relative; }
+.login-menu { position: static; }
+.login-pop { right: 6px; width: min(270px, calc(100vw - 40px)); }
+.hb-nav .nav-login { white-space: nowrap; }
+@media (max-width: 420px) {
+  .hide-xs { display: none; }
+  .hb-nav .nav-login { padding: 8px 10px; }
+  .nav-claim.show { padding: 0 14px; }
+}
