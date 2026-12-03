@@ -867,3 +867,8 @@ a.cp-out:hover { transform: translateY(-2px); text-decoration: none; }
   .hb-nav .nav-login { padding: 8px 10px; }
   .nav-claim.show { padding: 0 14px; }
 }
+/* "Continue with YouTube" start button (replaces the type-a-handle bar). */
+.yt-start { height: 56px; padding: 0 28px; font-size: 1rem; font-weight: 500; background: var(--lp-text); color: #000 !important; box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.55); }
+.yt-start .brand-icon { flex-shrink: 0; }
+.hb-hero .lp-or { max-width: 360px; line-height: 1.5; }
+.hb-hero .lp-or a { margin-left: 4px; }

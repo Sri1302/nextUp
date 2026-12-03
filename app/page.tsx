@@ -6,11 +6,10 @@ import { CATEGORIES, CATEGORY_KEYS } from "@/lib/types";
 import ClaimForm from "@/components/ClaimForm";
 import CreatorCard from "@/components/CreatorCard";
 import LpNav from "@/components/LpNav";
-import PageBuilder from "@/components/PageBuilder";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import NavClaim from "@/components/NavClaim";
 import LoginMenu from "@/components/LoginMenu";
-import { InstagramIcon, MonoIcon, YouTubeIcon } from "@/components/BrandIcons";
+import { InstagramIcon, MonoIcon } from "@/components/BrandIcons";
 
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
@@ -75,16 +74,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
             <>
               <ClaimForm />
               <p className="lp-or">
-                or continue with{" "}
-                <a href="/auth/google?intent=creator">
-                  <YouTubeIcon size={12} /> YouTube
-                </a>
+                Your page is made from your channel: name, photo and @handle. Nothing to fill in.
                 {instagram && (
                   <>
                     {" "}
-                    ·{" "}
                     <a href="/auth/instagram?intent=creator">
-                      <InstagramIcon size={14} /> Instagram
+                      <InstagramIcon size={14} /> Use Instagram instead
                     </a>
                   </>
                 )}
@@ -195,26 +190,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           </article>
         </div>
       </section>
-
-      {!creator && (
-        <section className="hb-section hb-split">
-          <div className="hb-split-text">
-            <h2>
-              See your page
-              <em> before you sign up.</em>
-            </h2>
-            <p>Type your handle and a few video ideas into the phone, pick a colour, and tap ▲ to see what your fans will do. Claim it and it&apos;s live.</p>
-            <ol>
-              <li>Type your handle</li>
-              <li>Add ideas you&apos;re planning</li>
-              <li>Pick a colour, then claim it</li>
-            </ol>
-          </div>
-          <div className="hb-split-phone">
-            <PageBuilder compact />
-          </div>
-        </section>
-      )}
 
       {!creator && (
         <section className="hb-final">

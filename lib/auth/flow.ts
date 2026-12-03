@@ -56,7 +56,8 @@ export async function finishSignIn(
 
   let dest = o.returnTo;
   if (o.intent === "creator") {
-    const { creator, isNew } = await ensureCreator(userId, o.handle ? { ...o.creator, suggestedHandle: o.handle } : o.creator);
+    // The page handle comes from the channel itself (YouTube @handle / Instagram username).
+    const { creator, isNew } = await ensureCreator(userId, o.creator);
     // A brand-new page starts with whatever the visitor set up in the homepage preview.
     if (isNew) {
       if (isTheme(o.theme)) await setCreatorTheme(creator.id, o.theme);
