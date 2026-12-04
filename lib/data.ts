@@ -30,11 +30,12 @@ async function handleTaken(handle: string, exceptCreatorId?: string) {
   return rows.length > 0;
 }
 
-async function uniqueHandle(base: string) {
+async function uniqueHandle(base: string, keep?: string) {
   let root = normalizeHandle(base);
   if (root.length < 3) root = `${root}creator`.slice(0, 30);
   for (let n = 0; n < 50; n++) {
     const candidate = n === 0 ? root : `${root.slice(0, 26)}${n + 1}`;
+    if (candidate === keep) return candidate; // the page's own current handle
     if (!handleError(candidate) && !(await handleTaken(candidate))) return candidate;
   }
   return `${root.slice(0, 20)}${Math.floor(Math.random() * 1e8)}`;
@@ -167,9 +168,13 @@ export async function ensureCreator(userId: string, p: CreatorProfile) {
   const db = await getDb();
   const current = await getCreatorByUserId(userId);
   if (current) {
+    // First time this page gets real channel data: take the channel's name and @handle too.
+    const firstSync = p.fromChannel && !current.channelUrl.includes("youtube.com");
+    const renamed = firstSync ? { name: p.name.slice(0, 60) || current.name, handle: await uniqueHandle(p.suggestedHandle || p.name, current.handle) } : {};
     await db
       .update(creators)
       .set({
+        ...renamed,
         // A Google account photo never replaces a channel photo; Instagram refreshes (its photo URLs expire).
         avatarUrl: p.fromChannel ? p.avatarUrl || current.avatarUrl : current.avatarUrl || p.avatarUrl,
         followerCount: p.followerCount ?? current.followerCount,

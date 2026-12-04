@@ -36,7 +36,12 @@ async function yt<T>(path: string, params: Record<string, string>, auth: Auth): 
     cache: "no-store",
     headers: "token" in auth ? { Authorization: `Bearer ${auth.token}` } : undefined,
   });
-  if (!res.ok) return null;
+  if (!res.ok) {
+    // Logged so a failed channel sync can be diagnosed (e.g. API not enabled, permission not granted).
+    const body = await res.text().catch(() => "");
+    console.error(`YouTube API ${path} failed: ${res.status} ${body.slice(0, 300)}`);
+    return null;
+  }
   return res.json() as Promise<T>;
 }
 
@@ -71,6 +76,7 @@ export async function lookupChannel(raw: string): Promise<YouTubeChannel | null>
 export async function fetchMyChannel(accessToken: string): Promise<YouTubeChannel | null> {
   const auth = { token: accessToken };
   const data = await yt<{ items?: ChannelItem[] }>("channels", { part: CHANNEL_PARTS, mine: "true" }, auth);
+  if (data && !data.items?.length) console.error("YouTube: this Google account has no YouTube channel");
   return toChannel(data?.items?.[0], auth); // null if permission not granted or no channel
 }
 

@@ -872,3 +872,6 @@ a.cp-out:hover { transform: translateY(-2px); text-decoration: none; }
 .yt-start .brand-icon { flex-shrink: 0; }
 .hb-hero .lp-or { max-width: 360px; line-height: 1.5; }
 .hb-hero .lp-or a { margin-left: 4px; }
+.delete-page { display: flex; justify-content: center; margin: 28px 0 8px; }
+.link-btn { background: none; border: none; padding: 6px 10px; font: inherit; font-size: 0.85rem; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: #dc2626; }

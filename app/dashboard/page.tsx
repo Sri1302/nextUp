@@ -11,7 +11,7 @@ import Avatar from "@/components/Avatar";
 import { CategoryTags, Followers, PlatformBadge } from "@/components/Bits";
 import ItemEditor from "@/components/ItemEditor";
 import ItemFields from "@/components/ItemFields";
-import ProfileForm from "@/components/ProfileForm";
+import DeletePage from "@/components/DeletePage";
 import ShareBar from "@/components/ShareBar";
 import SubmitButton from "@/components/SubmitButton";
 import SiteNav from "@/components/SiteNav";
@@ -50,7 +50,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       {welcome && (
         <p className="banner">
-          Welcome to AskFans! Your link is <strong>/@{me.handle}</strong>. You can change it under Edit profile below.
+          Welcome to AskFans! Your page is live at <strong>/@{me.handle}</strong>. Add your first idea below.
         </p>
       )}
 
@@ -75,12 +75,6 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </section>
 
       {showConnect && <ConnectYouTube />}
-
-      {me.categories.length === 0 && (
-        <p className="banner">
-          🏷️ <strong>Pick your categories</strong> (Tech, Food, Travel…) under Edit profile so fans can find you on Explore.
-        </p>
-      )}
 
       <div className="stats">
         <div className="stat">
@@ -144,10 +138,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </section>
       )}
 
-      <details className="card" open={!!welcome || me.categories.length === 0}>
-        <summary>Edit profile</summary>
-        <ProfileForm creator={me} />
-      </details>
+      <DeletePage />
     </main>
     </>
   );
